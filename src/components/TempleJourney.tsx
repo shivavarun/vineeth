@@ -73,6 +73,8 @@ export function TempleJourney() {
           .fromTo('.arch-scale', { scale: 1.3 }, { scale: 1, duration: 3.4, ease: 'power2.out' }, 13.4)
           .to('.hall', { opacity: 0, duration: 1.6 }, 14.8)
           .fromTo('.arch-line', { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 1, stagger: 0.55, ease: 'power2.out' }, 15)
+          // handoff: after the arch has been read, the stage dims into the warm dark that Step 2 opens from
+          .to('.exit-veil', { opacity: 1, duration: 0.95 }, 18.2)
           .to({}, { duration: 1.5 }); // calm hold for reading
       });
 
@@ -160,6 +162,8 @@ export function TempleJourney() {
             </div>
           </div>
         </div>
+
+        <div className="exit-veil" aria-hidden="true" />
       </div>
     </section>
   );
