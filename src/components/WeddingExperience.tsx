@@ -3,7 +3,8 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { wedding } from '../data/wedding';
 import { TempleJourney } from './TempleJourney';
-import { OurStory, Friendship, TheWedding, NextChapter, Celebrations, Venue, Offerings, SaveTheDate, Closing } from './StorySections';
+import { Invitation } from './Invitation';
+import { Details, Closing } from './Details';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -59,14 +60,8 @@ export function WeddingExperience() {
   return (
     <main ref={root}>
       <TempleJourney />
-      <OurStory />
-      <Friendship />
-      <TheWedding />
-      <NextChapter />
-      <Celebrations />
-      <Venue />
-      <Offerings />
-      <SaveTheDate />
+      <Invitation />
+      <Details />
       <Closing />
       <footer className="foot">
         <p>

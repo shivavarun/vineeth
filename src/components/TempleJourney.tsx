@@ -4,6 +4,9 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { wedding } from '../data/wedding';
 import { Diya, Garland, Petals } from './Ornaments';
 import { ScrollCue } from './ScrollCue';
+import { MangoToranam, BananaPlant, TempleBell } from './Andhra';
+
+const HALL_PAIRS = [0, 1, 2, 3, 4, 5];
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -37,7 +40,7 @@ export function TempleJourney() {
           scrollTrigger: {
             trigger: wrap.current,
             start: 'top top',
-            end: () => '+=' + Math.round(window.innerHeight * 3.4),
+            end: () => '+=' + Math.round(window.innerHeight * 5.8),
             pin: '.stage',
             scrub: 0.8,
             anticipatePin: 1,
@@ -53,11 +56,23 @@ export function TempleJourney() {
           .to('.portal-dark', { opacity: 1, duration: 2.2, ease: 'power1.in' }, 4.4)
           .to('.hero-layer', { opacity: 0, duration: 1.2 }, 5.8)
           .to('.sky-layer', { opacity: 0, duration: 1.2 }, 5.8)
-          // arrival inside: arch scene
-          .fromTo('.arch-scene', { opacity: 0 }, { opacity: 1, duration: 2.2 }, 6.2)
-          .fromTo('.arch-scale', { scale: 1.25 }, { scale: 1, duration: 3, ease: 'power2.out' }, 6.2)
-          .to('.portal-dark', { opacity: 0, duration: 2 }, 7)
-          .fromTo('.arch-line', { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 1, stagger: 0.55, ease: 'power2.out' }, 7.6)
+          // inside: continuous walk through the pillared mandapam hall
+          .fromTo('.hall', { opacity: 0 }, { opacity: 1, duration: 1.4 }, 5.6)
+          .to('.portal-dark', { opacity: 0, duration: 2 }, 6.4)
+          .fromTo('.hall-light', { scale: 0.14, opacity: 0.55 }, { scale: 3.2, opacity: 1, duration: 9.5, ease: 'power2.in' }, 6.4);
+        HALL_PAIRS.forEach((i) => {
+          const el = `.hp-${i}`;
+          const at = 6.2 + i * 1.15;
+          tl.fromTo(el, { scale: 0.22 }, { scale: 3.6, duration: 4, ease: 'power1.in' }, at)
+            .fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.8 }, at)
+            .to(el, { opacity: 0, duration: 0.9 }, at + 3.1);
+        });
+        tl
+          // arrival: the invitation arch
+          .fromTo('.arch-scene', { opacity: 0 }, { opacity: 1, duration: 2.2 }, 13.4)
+          .fromTo('.arch-scale', { scale: 1.3 }, { scale: 1, duration: 3.4, ease: 'power2.out' }, 13.4)
+          .to('.hall', { opacity: 0, duration: 1.6 }, 14.8)
+          .fromTo('.arch-line', { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 1, stagger: 0.55, ease: 'power2.out' }, 15)
           .to({}, { duration: 1.5 }); // calm hold for reading
       });
 
@@ -103,6 +118,21 @@ export function TempleJourney() {
 
         <div className="portal-dark" aria-hidden="true" />
 
+        {/* SCENE 02b: walking the hall */}
+        <div className="hall" aria-hidden="true">
+          <div className="hall-back" />
+          <div className="hall-light" />
+          {HALL_PAIRS.map((i) => (
+            <div className={`hp hp-${i}`} key={i}>
+              <div className="hp-col hp-l"><BananaPlant className="hp-banana" /></div>
+              <div className="hp-col hp-r"><BananaPlant className="hp-banana" flip /></div>
+              <div className="hp-top"><MangoToranam count={12} /></div>
+              <div className="hp-bell"><TempleBell len={i % 2 ? 60 : 110} /></div>
+            </div>
+          ))}
+          <div className="hall-floor" />
+        </div>
+
         {/* SCENE 03 */}
         <div className="arch-scene">
           <div className="arch-scale">
@@ -110,6 +140,7 @@ export function TempleJourney() {
             <div className="arch-garlands" aria-hidden="true">
               <Garland beads={26} sag={40} />
             </div>
+            <div className="arch-toranam" aria-hidden="true"><MangoToranam count={22} /></div>
             <div className="pillar pillar-l" aria-hidden="true" />
             <div className="pillar pillar-r" aria-hidden="true" />
             <Petals />
