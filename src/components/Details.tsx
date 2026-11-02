@@ -1,24 +1,23 @@
 import { wedding } from '../data/wedding';
-import { BananaPlant, MangoToranam, MarigoldString, Muggu, TempleBell, Thamboolam } from './Andhra';
+import { BananaPlant, MarigoldString, Muggu, TempleBell, Thamboolam } from './Andhra';
 import { Diya } from './Ornaments';
 
 const A = '/assets/wedding/';
 
-/** Scene 4: Andhra wedding details on a deep-green temple wall under a mango-leaf toranam. */
+/** Scene 4: Andhra wedding details on a deep-green temple wall. */
 export function Details() {
   const { events, venue, mapsUrl, saveTheDate } = wedding;
   return (
     <section className="details2" aria-labelledby="details-title">
-      <div className="d2-toranam" aria-hidden="true"><MangoToranam count={30} /></div>
       <BananaPlant className="d2-banana d2-bl" />
       <BananaPlant className="d2-banana d2-br" flip />
-      <div className="d2-inner reveal-group">
-        <Muggu className="d2-muggu reveal" />
-        <p className="d2-eyebrow reveal">Save the date</p>
-        <h2 id="details-title" className="d2-title reveal">{saveTheDate}</h2>
+      <div className="d2-inner">
+        <Muggu className="d2-muggu" />
+        <p className="d2-eyebrow">Save the date</p>
+        <h2 id="details-title" className="d2-title">{saveTheDate}</h2>
 
         {events.length > 0 && (
-          <ol className="d2-events reveal">
+          <ol className="d2-events">
             {events.map((e, i) => (
               <li key={e.title}>
                 {i > 0 && <MarigoldString className="d2-sep" beads={9} />}
@@ -31,7 +30,7 @@ export function Details() {
         )}
 
         {venue && (
-          <div className="d2-venue reveal">
+          <div className="d2-venue">
             <Thamboolam className="d2-plate" />
             <div className="d2-venue-text">
               <p className="d2-eyebrow">Venue</p>
