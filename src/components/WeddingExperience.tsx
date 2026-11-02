@@ -1,10 +1,9 @@
 import { useLayoutEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { wedding } from '../data/wedding';
 import { TempleJourney } from './TempleJourney';
-import { Step2Sequence } from './Step2Sequence';
-import { Details, Closing } from './Details';
+import { InvitationPage, ReferenceInvitation } from './ReferenceInvitation';
+import { BreezePetals } from './BreezePetals';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -59,15 +58,12 @@ export function WeddingExperience() {
 
   return (
     <main ref={root}>
-      <TempleJourney />
-      <Step2Sequence />
-      <Details />
-      <Closing />
-      <footer className="foot">
-        <p>
-          {wedding.couple.groom} weds {wedding.couple.bride}
-        </p>
-      </footer>
+      <div className="temple-entrance">
+        <TempleJourney />
+        <div className="reference-invitation"><InvitationPage /></div>
+      </div>
+      <ReferenceInvitation />
+      <BreezePetals />
     </main>
   );
 }

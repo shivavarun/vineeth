@@ -1,9 +1,4 @@
-/**
- * Single editable source of truth for the invitation.
- * Event dates, the venue name and the copy come from the supplied
- * storytelling art-direction boards. Replace with final details as needed;
- * mapsUrl and rsvpUrl stay null until real links exist (buttons hide when null).
- */
+/** Editable invitation details. Dates, venue and RSVP await confirmation. */
 export type EventIcon = 'sangeet' | 'wedding' | 'reception';
 
 export interface WeddingEvent {
@@ -24,13 +19,13 @@ export interface WeddingData {
 
 export const wedding: WeddingData = {
   couple: { groom: 'Vineeth', bride: 'Harshitha' },
-  saveTheDate: '15th & 16th December',
-  venue: { name: 'Sri Krishna Temple', address: 'Temple Road, Kerala' },
+  saveTheDate: 'Date to be announced',
+  venue: null,
   mapsUrl: null,
   events: [
-    { title: 'Sangeet', icon: 'sangeet', date: '15th December', time: 'Evening' },
-    { title: 'Wedding', icon: 'wedding', date: '16th December', time: 'Morning' },
-    { title: 'Reception', icon: 'reception', date: '16th December', time: 'Evening' },
+    { title: 'Sangeet', icon: 'sangeet', date: 'To be announced', time: '' },
+    { title: 'Wedding', icon: 'wedding', date: 'To be announced', time: '' },
+    { title: 'Reception', icon: 'reception', date: 'To be announced', time: '' },
   ],
   rsvpUrl: null,
 };
