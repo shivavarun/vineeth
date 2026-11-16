@@ -15,19 +15,6 @@ export function WeddingExperience() {
       const mm = gsap.matchMedia();
 
       mm.add('(prefers-reduced-motion: no-preference)', () => {
-        // Keep InvitationPage hidden until the hero scroll animation finishes.
-        const entrance = root.current?.querySelector<HTMLElement>('.temple-entrance .reference-invitation');
-        if (entrance) {
-          gsap.set(entrance, { autoAlpha: 0 });
-          ScrollTrigger.create({
-            trigger: root.current?.querySelector('.temple-entrance'),
-            start: 'top top',
-            end: () => '+=' + Math.round(window.innerHeight * 2),
-            onLeave: () => gsap.to(entrance, { autoAlpha: 1, duration: 0.4 }),
-            onEnterBack: () => gsap.to(entrance, { autoAlpha: 0, duration: 0.2 }),
-          });
-        }
-
         // Gentle reveals for the reading sections after the pinned journey.
         gsap.utils.toArray<HTMLElement>('.reveal-group').forEach((group) => {
           const items = group.querySelectorAll('.reveal');
@@ -73,8 +60,8 @@ export function WeddingExperience() {
     <main ref={root}>
       <div className="temple-entrance">
         <TempleJourney />
-        <div className="reference-invitation"><InvitationPage /></div>
       </div>
+      <div className="reference-invitation"><InvitationPage /></div>
       <ReferenceInvitation />
       <BreezePetals />
     </main>
