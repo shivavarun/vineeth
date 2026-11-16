@@ -19,13 +19,16 @@ export interface WeddingData {
 
 export const wedding: WeddingData = {
   couple: { groom: 'Vineeth', bride: 'Harshitha' },
-  saveTheDate: 'Date to be announced',
-  venue: null,
-  mapsUrl: null,
+  saveTheDate: '16 · 12 · 2026',
+  venue: {
+    name: 'Aikyam Convention',
+    address: 'Rajahmundry',
+  },
+  mapsUrl: 'https://maps.app.goo.gl/NM5hnW8RU4djMwXr6',
   events: [
-    { title: 'Sangeet', icon: 'sangeet', date: 'To be announced', time: '' },
-    { title: 'Wedding', icon: 'wedding', date: 'To be announced', time: '' },
-    { title: 'Reception', icon: 'reception', date: 'To be announced', time: '' },
+    { title: 'Bridegroom Ceremony', icon: 'sangeet', date: '13.12.2026 — Sunday', time: '08:08 AM' },
+    { title: 'Sangeet', icon: 'sangeet', date: '15.12.2026 — Tuesday evening', time: '' },
+    { title: 'Wedding Ceremony', icon: 'wedding', date: '16.12.2026 — Wednesday night', time: '07:13 PM' },
   ],
   rsvpUrl: null,
 };

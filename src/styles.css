@@ -516,7 +516,6 @@ h1, h2, h3, p { margin: 0; }
 .ref-marriage-tableau { position: relative; width: min(100%, 1000px); margin: -60px auto 0; aspect-ratio: 1872 / 3344; }
 .ref-marriage-temple { width: 100%; height: auto; position: relative; }
 .ref-marriage-couple { position: absolute; left: 20%; bottom: 5%; width: 60%; height: auto; }
-.ref-rsvp-art { padding: 0; min-height: 0; aspect-ratio: 3008 / 2080; }
 .blessing-shower { position: fixed; inset: 0; overflow: hidden; z-index: 30; pointer-events: none; }
 .blessing-particle { position: absolute; display: block; line-height: 1; opacity: 0; color: #df8b9e; text-shadow: 0 1px 2px #78472c22; animation: blessing-bloom cubic-bezier(.16,.5,.55,1) both; will-change: transform, opacity; }
 .blessing-particle-1 { color: #e0a42d; }
@@ -533,13 +532,20 @@ h1, h2, h3, p { margin: 0; }
  .ref-ceremony-copy h2 { font-size: 3rem; }
  .ref-ceremony-details { gap: 26px; font-size: 1rem; }
  .ref-marriage-tableau { margin-top: -10px; }
- .ref-rsvp-art { min-height: 0; background-size: 100% 100%; }
  .ref-social .ref-button { max-width: 100%; line-height: 1.5; }
 }
 @media (prefers-reduced-motion: reduce) { .blessing-shower { display: none; } }
 .ref-wedding-scene { padding-top: 0; }
 .ref-marriage-tableau { height: clamp(900px, 100vw, 1250px); aspect-ratio: auto; margin: 0 auto; overflow: hidden; }
-.ref-marriage-temple { position: absolute; bottom: 0; left: 0; width: 100%; height: auto; }
+.ref-marriage-temple {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
+  -webkit-mask-image: linear-gradient(#000 92%, transparent);
+  mask-image: linear-gradient(#000 92%, transparent);
+}
 .ref-ceremony-copy { position: absolute; top: 0; left: 0; right: 0; padding: 45px 24px 55px; max-width: none; background: linear-gradient(#f8efd9 35%, #f8efd9ef 65%, #f8efd900); }
 .ref-ceremony-copy .ref-small-flower { font-size: 30px; margin-bottom: 8px; }
 .ref-ceremony-copy h2 { font-size: clamp(3rem, 5vw, 4.5rem); }
@@ -549,4 +555,451 @@ h1, h2, h3, p { margin: 0; }
  .ref-marriage-couple { width: 76%; left: 12%; bottom: 4%; }
  .ref-ceremony-copy { padding: 30px 18px 50px; }
  .ref-ceremony-copy > p { margin: 12px 0; font-size: 1.05rem; }
+}
+
+/* Proportional architectural edges on a continuous ivory canvas. */
+.reference-invitation { --temple-paper: #f2eddf; --temple-ink: #604432; }
+.temple-frame { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.temple-frame img { position: absolute; object-fit: cover; }
+.temple-frame-left, .temple-frame-right { top: 0; width: clamp(82px, 22vw, 340px); height: 100%; }
+.temple-frame-left { left: 0; object-position: left center; -webkit-mask-image: linear-gradient(to right, #000 68%, transparent); mask-image: linear-gradient(to right, #000 68%, transparent); }
+.temple-frame-right { right: 0; object-position: right center; -webkit-mask-image: linear-gradient(to left, #000 68%, transparent); mask-image: linear-gradient(to left, #000 68%, transparent); }
+.temple-frame-top, .temple-frame-bottom { left: 0; width: 100%; height: clamp(135px, 21vw, 280px); }
+.temple-frame-top { top: 0; object-position: center top; -webkit-mask-image: linear-gradient(#000 75%, transparent); mask-image: linear-gradient(#000 75%, transparent); }
+.temple-frame-bottom { bottom: 0; object-position: center bottom; -webkit-mask-image: linear-gradient(to top, #000 75%, transparent); mask-image: linear-gradient(to top, #000 75%, transparent); }
+.ref-invite { background: var(--temple-paper); }
+.ref-invite-copy { z-index: 1; width: 58%; padding-top: clamp(180px, 22vw, 300px); padding-bottom: clamp(180px, 22vw, 300px); }
+.ref-wedding-scene, .ref-rsvp, .ref-social { position: relative; background: var(--temple-paper); color: var(--temple-ink); }
+.ref-marriage-tableau { z-index: 1; }
+.ref-ceremony-copy { background: linear-gradient(#f2eddf 35%, #f2eddfef 65%, #f2eddf00); }
+.ref-ceremony-copy h2, .ref-social h2 { color: var(--ref-blue); }
+.ref-social-copy { position: relative; z-index: 1; max-width: 650px; }
+.ref-social { min-height: 880px; aspect-ratio: auto; padding: clamp(200px, 22vw, 300px) 24% clamp(190px, 22vw, 300px); }
+.ref-social-copy .ref-hashtag { color: #99753d; }
+.ref-button { color: #fff7e9; background: #367c99; border-color: #c3a05d; }
+.ref-button:hover { background: #28637d; }
+.ref-footer { background: #f2eddf; color: #99753d; }
+.ref-footer button { color: #604432; }
+@media (max-width: 700px) {
+ .temple-frame-left, .temple-frame-right { width: clamp(66px, 21vw, 120px); }
+ .temple-frame-top, .temple-frame-bottom { height: 150px; }
+ .ref-invite-copy { width: 58%; padding: 160px 0 170px; }
+ .ref-invite h2 { font-size: clamp(2rem, 9vw, 2.6rem); }
+ .ref-couple { font-size: clamp(2.4rem, 10vw, 4rem); }
+ .ref-invite-intro { font-size: .98rem; }
+ .ref-social { min-height: 760px; padding: 165px 22% 175px; }
+ .ref-social h2 { font-size: 2.4rem; }
+ .ref-social-copy .ref-overline { font-size: .55rem; letter-spacing: .14em; }
+ .ref-social-copy .ref-hashtag { font-size: 1rem; }
+}
+.temple-frame-top, .temple-frame-bottom { z-index: 1; }
+.temple-frame-top { -webkit-mask-image: linear-gradient(#000 86%, transparent); mask-image: linear-gradient(#000 86%, transparent); }
+.temple-frame-bottom { -webkit-mask-image: linear-gradient(to top, #000 86%, transparent); mask-image: linear-gradient(to top, #000 86%, transparent); }
+
+/* Two views of the ceremony illustration: the entrance and the lotus altar. */
+.mandapam-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100svh;
+  overflow: hidden;
+  padding-block: clamp(2rem, 5vw, 4rem);
+  background: radial-gradient(ellipse at center, #fff7e7, var(--temple-paper) 75%);
+  text-align: center;
+}
+.mandapam-art {
+  display: block;
+  width: min(100%, 1120px);
+  mask-image: linear-gradient(transparent, #000 12% 83%, transparent);
+}
+.mandapam-doorway { aspect-ratio: 1872 / 1060; }
+.mandapam-altar { aspect-ratio: 1872 / 870; }
+.mandapam-content {
+  width: min(88%, 650px);
+  padding-block: 1rem 2rem;
+  overflow-wrap: anywhere;
+}
+.mandapam-details { min-height: 11rem; }
+.mandapam-muggu { display: block; width: 3.25rem; margin: 0 auto 1rem; color: var(--ref-gold); }
+.mandapam-content h2 { margin: 0.3em 0; color: var(--ref-blue); }
+.mandapam-content .ref-button { white-space: normal; line-height: 1.5; }
+@media (max-width: 700px) {
+  .mandapam-doorway { aspect-ratio: 6 / 5; }
+  .mandapam-altar { aspect-ratio: 4 / 3; }
+}
+
+/* ═══════════════════════════════════════════
+   PAGE 1 — Main invitation rewrite
+═══════════════════════════════════════════ */
+.ref-invite-copy {
+  gap: 16px;
+}
+.ref-parents-note {
+  font-family: var(--serif);
+  font-size: clamp(1rem, 2.2vw, 1.3rem);
+  color: #7a5a30;
+  font-style: italic;
+}
+.ref-groom-name {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(3.2rem, 9vw, 7rem);
+  line-height: 1;
+  color: #337eaa;
+  margin: 0;
+}
+.ref-weds-word {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(1.3rem, 3.5vw, 2.4rem);
+  color: #9a6a2c;
+  margin: 2px 0;
+}
+.ref-bride-name {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(3.2rem, 9vw, 7rem);
+  line-height: 1;
+  color: #337eaa;
+}
+.ref-date-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin-top: 8px;
+  padding: 14px 28px;
+  border-top: 1px solid rgba(154, 106, 44, 0.35);
+  border-bottom: 1px solid rgba(154, 106, 44, 0.35);
+}
+.ref-date-line {
+  font-family: var(--serif);
+  font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+  color: #604432;
+}
+.ref-date-line strong {
+  font-weight: 600;
+  color: #337eaa;
+}
+.ref-date-day {
+  font-family: var(--sans);
+  font-size: clamp(0.68rem, 1.5vw, 0.88rem);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #9a6a2c;
+}
+.ref-venue-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  margin-top: 6px;
+}
+.ref-venue-name {
+  font-family: var(--serif);
+  font-size: clamp(1.1rem, 2.8vw, 1.8rem);
+  font-weight: 600;
+  color: #604432;
+}
+.ref-venue-city {
+  font-family: var(--sans);
+  font-size: clamp(0.72rem, 1.6vw, 0.95rem);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #9a6a2c;
+}
+.ref-venue-link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgba(154, 106, 44, 0.5);
+  text-underline-offset: 3px;
+}
+.ref-venue-link:hover { text-decoration-color: #9a6a2c; }
+
+/* ═══════════════════════════════════════════
+   PAGE 2 — Events page
+═══════════════════════════════════════════ */
+.ref-events-page {
+  position: relative;
+  background: #f2eddf;
+  overflow: hidden;
+  min-height: 1080px;
+}
+.ref-events-copy {
+  position: relative;
+  z-index: 1;
+  width: 56%;
+  max-width: 700px;
+  margin: auto;
+  padding: clamp(160px, 20vw, 260px) 0 clamp(160px, 20vw, 260px);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+.ref-events-muggu {
+  width: 72px;
+  height: auto;
+  color: #ba914b;
+}
+.ref-events-copy .ref-script {
+  color: #337eaa;
+  font-size: clamp(2.8rem, 6vw, 4.5rem);
+  margin: 0;
+}
+.ref-events-list {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.ref-events-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  text-align: left;
+  padding: 20px 0;
+  border-bottom: 1px solid rgba(154, 106, 44, 0.3);
+}
+.ref-events-list li:first-child {
+  border-top: 1px solid rgba(154, 106, 44, 0.3);
+}
+.ref-event-flower {
+  font-size: 1.5rem;
+  line-height: 1.4;
+  flex-shrink: 0;
+}
+.ref-event-date {
+  font-family: var(--sans);
+  font-size: clamp(0.65rem, 1.4vw, 0.78rem);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #9a6a2c;
+  margin-bottom: 2px;
+}
+.ref-event-title {
+  font-family: var(--serif);
+  font-size: clamp(1.4rem, 3.2vw, 2rem);
+  font-weight: 600;
+  color: #337eaa;
+  line-height: 1.1;
+}
+.ref-event-venue {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(0.9rem, 1.8vw, 1.1rem);
+  color: #604432;
+  margin-top: 2px;
+}
+@media (max-width: 700px) {
+  .ref-events-copy { width: 68%; }
+  .ref-events-list li { gap: 12px; padding: 16px 0; }
+}
+
+/* ═══════════════════════════════════════════
+   PAGE 3 — Venue (mandapam panel reuse, minor additions)
+═══════════════════════════════════════════ */
+.ref-venue-heading {
+  font-family: var(--serif);
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+  font-weight: 600;
+  color: #337eaa;
+  margin: 0.2em 0 0.1em;
+}
+.ref-venue-city-lg {
+  font-family: var(--sans);
+  font-size: clamp(0.72rem, 1.6vw, 0.95rem);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #9a6a2c;
+  margin-bottom: 8px;
+}
+.ref-venue-link--lg { font-size: inherit; }
+
+/* ═══════════════════════════════════════════
+   PAGE 4 — Closing blessing
+═══════════════════════════════════════════ */
+.ref-closing-page .mandapam-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.4rem;
+}
+.ref-closing-muggu {
+  width: 72px;
+  height: auto;
+  color: #ba914b;
+}
+.ref-blessing-line {
+  font-family: var(--serif);
+  font-size: clamp(1.1rem, 2.4vw, 1.5rem);
+  line-height: 1.6;
+  text-wrap: balance;
+  color: #604432;
+  text-align: center;
+}
+.ref-parents {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 12px 24px;
+  border: 1px solid rgba(154, 106, 44, 0.4);
+  border-radius: 4px;
+}
+.ref-parents p {
+  font-family: var(--serif);
+  font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+  font-weight: 500;
+  color: #337eaa;
+  margin: 0;
+}
+.ref-hashtag {
+  font-family: var(--serif);
+  font-size: clamp(0.95rem, 2vw, 1.3rem);
+  color: #9a6a2c;
+}
+
+/* ═══════════════════════════════════════════
+   LIVESTREAM + COUNTDOWN
+═══════════════════════════════════════════ */
+.livestream-section {
+  background: radial-gradient(ellipse at center, #fff7e7, #f2eddf 75%);
+  padding: clamp(3rem, 6vw, 5rem) 1.5rem clamp(3rem, 6vw, 5rem);
+  text-align: center;
+  overflow: hidden;
+}
+.livestream-inner {
+  max-width: 820px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.6rem;
+}
+.livestream-muggu {
+  width: 72px;
+  height: auto;
+  color: #ba914b;
+}
+.livestream-heading {
+  color: #337eaa;
+  font-size: clamp(2.4rem, 5.5vw, 3.8rem);
+  margin: 0;
+}
+.livestream-frame-wrap {
+  width: 100%;
+  max-width: 760px;
+}
+.livestream-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #1b1b2a;
+  border-radius: 8px;
+  border: 2px solid rgba(154, 106, 44, 0.5);
+  box-shadow: 0 4px 32px rgba(0,0,0,0.25);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.livestream-soon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: #f2eddf;
+  padding: 1.5rem;
+}
+.livestream-soon p:first-child { font-size: 2.2rem; }
+.livestream-soon-text {
+  font-family: var(--serif);
+  font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+  color: #f2eddf;
+}
+.livestream-soon-sub {
+  font-family: var(--sans);
+  font-size: clamp(0.72rem, 1.5vw, 0.88rem);
+  color: rgba(242, 237, 223, 0.65);
+  max-width: 36ch;
+  line-height: 1.5;
+}
+
+/* ─── Countdown ─── */
+.countdown-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 1.6rem 2rem;
+  background: rgba(242, 237, 223, 0.7);
+  border: 1px solid rgba(154, 106, 44, 0.35);
+  border-radius: 8px;
+  width: 100%;
+  max-width: 560px;
+}
+.countdown-label {
+  font-family: var(--sans);
+  font-size: clamp(0.65rem, 1.4vw, 0.78rem);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #9a6a2c;
+}
+.countdown-clock {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+}
+.countdown-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: clamp(52px, 10vw, 80px);
+}
+.countdown-num {
+  font-family: var(--serif);
+  font-size: clamp(2.4rem, 7vw, 4.4rem);
+  font-weight: 500;
+  line-height: 1;
+  color: #337eaa;
+  font-variant-numeric: tabular-nums;
+}
+.countdown-seg {
+  font-family: var(--sans);
+  font-size: clamp(0.58rem, 1.2vw, 0.68rem);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #9a6a2c;
+  margin-top: 4px;
+}
+.countdown-colon {
+  font-family: var(--serif);
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  color: rgba(154, 106, 44, 0.5);
+  line-height: 1.1;
+  margin-bottom: 0.3em;
+}
+.countdown-date {
+  font-family: var(--sans);
+  font-size: clamp(0.62rem, 1.3vw, 0.75rem);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #9a6a2c;
+}
+.countdown-done {
+  font-family: var(--serif);
+  font-size: clamp(1.3rem, 3vw, 1.9rem);
+  color: #337eaa;
+}
+@media (max-width: 500px) {
+  .countdown-clock { gap: 2px; }
+  .countdown-unit { min-width: 44px; }
+  .countdown-num { font-size: 2.1rem; }
+  .countdown-colon { font-size: 1.7rem; }
 }
