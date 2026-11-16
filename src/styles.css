@@ -478,9 +478,9 @@ h1, h2, h3, p { margin: 0; }
 .temple-entrance { position: relative; background: #f2eddf; isolation: isolate; }
 .temple-entrance > .journey { position: absolute; inset: 0; z-index: 3; background: transparent; pointer-events: none; }
 .temple-entrance .stage {
-  --door-open: 0%;
-  -webkit-mask-image: radial-gradient(ellipse at 50% 85%, transparent calc(var(--door-open) - 8%), #000 var(--door-open));
-  mask-image: radial-gradient(ellipse at 50% 85%, transparent calc(var(--door-open) - 8%), #000 var(--door-open));
+ --door-open: 0%;
+ -webkit-mask-image: radial-gradient(ellipse at 50% 85%, transparent calc(var(--door-open) - 8%), #000 var(--door-open));
+ mask-image: radial-gradient(ellipse at 50% 85%, transparent calc(var(--door-open) - 8%), #000 var(--door-open));
 }
 .hero-title { top: calc(var(--safe-t) + 2.5svh); }
 .hero-vinayaka { width: clamp(60px, 10svh, 100px); height: auto; margin: 0 auto 1.3svh; filter: drop-shadow(0 2px 12px #053b7244); }

@@ -60,8 +60,8 @@ export function WeddingExperience() {
     <main ref={root}>
       <div className="temple-entrance">
         <TempleJourney />
+        <div className="reference-invitation"><InvitationPage /></div>
       </div>
-      <div className="reference-invitation"><InvitationPage /></div>
       <ReferenceInvitation />
       <BreezePetals />
     </main>
