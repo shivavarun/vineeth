@@ -42,13 +42,13 @@ export function TempleJourney() {
           },
         });
 
-        tl.to('.sky-layer', { scale: 1.18, duration: 7 }, 0)
+        tl.to('.sky-layer', { scale: 1.08, duration: 6 }, 0)
           .to('.hero-title', { opacity: 0, y: -60, scale: 0.94, duration: 2.2, ease: 'power1.in' }, 0)
           .to('.scroll-cue', { opacity: 0, duration: 0.6 }, 0)
-          .to('.hero-layer', { scale: 9, duration: 7, ease: 'power2.in' }, 0)
-          // Open the actual invitation through the doorway; both share one pinned scene.
-          .to('.stage', { '--door-open': '155%', duration: 3, ease: 'power2.inOut' }, 4.2)
-          .to('.stage', { autoAlpha: 0, duration: 0.5 }, 6.8);
+          .to('.hero-layer', { scale: 1.9, duration: 6, ease: 'power2.in' }, 0)
+          // Reveal the doorway before enlarging the raster beyond its useful resolution.
+          .to('.stage', { '--door-open': '155%', duration: 3.4, ease: 'power2.inOut' }, 2.6)
+          .to('.stage', { autoAlpha: 0, duration: 0.4 }, 5.6);
 
       });
 
