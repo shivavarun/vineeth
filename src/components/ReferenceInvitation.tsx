@@ -50,13 +50,14 @@ export function InvitationPage() {
 
 /* ─────────────────────────────────────────────
    PAGE 2 — Events: full-page temple + couple photo
+   Content sits as a compact overlay at top; whole photo visible
 ───────────────────────────────────────────── */
 function EventsPage() {
   return (
     <section className="ref-wedding-scene" aria-labelledby="events-heading">
       <div className="ref-marriage-tableau">
         <div className="ref-ceremony-copy reveal-group">
-          <span className="ref-small-flower reveal" aria-hidden="true">✺</span>
+          <span className="ref-small-flower reveal" aria-hidden="true">🪷</span>
           <h2 id="events-heading" className="ref-script reveal">The Wedding</h2>
           <p className="reveal">With sacred vows and your blessings,<br />we begin our forever.</p>
           <div className="ref-ceremony-details reveal">
@@ -76,30 +77,6 @@ function EventsPage() {
         </div>
         <img className="ref-marriage-temple" src={`${A}8.webp`} alt="A decorated South Indian wedding temple" width="1872" height="3344" loading="lazy" />
         <img className="ref-marriage-couple" src={`${A}9.webp`} alt="Vineeth and Harshitha exchanging flower garlands in the temple" width="1872" height="3344" loading="lazy" />
-      </div>
-    </section>
-  );
-}
-
-/* ─────────────────────────────────────────────
-   PAGE 3 — Venue / map (no photo)
-───────────────────────────────────────────── */
-function VenuePage() {
-  return (
-    <section className="ref-venue-page" aria-label="Venue details">
-      <TempleFrame />
-      <div className="ref-venue-content">
-        <Muggu className="ref-venue-muggu" />
-        <p className="ref-overline">Venue</p>
-        <h3 className="ref-venue-heading">
-          <a href={wedding.mapsUrl!} target="_blank" rel="noopener noreferrer" className="ref-venue-link ref-venue-link--lg">
-            Aikyam Convention
-          </a>
-        </h3>
-        <p className="ref-venue-city-lg">Rajahmundry</p>
-        <a className="ref-button" href={wedding.mapsUrl!} target="_blank" rel="noopener noreferrer">
-          View on Maps ↗
-        </a>
       </div>
     </section>
   );
@@ -257,14 +234,13 @@ function LivestreamSection() {
 }
 
 /* ─────────────────────────────────────────────
-   ROOT EXPORT — composes all four pages + livestream
+   ROOT EXPORT — page 2 → closing → livestream → footer
 ───────────────────────────────────────────── */
 export function ReferenceInvitation() {
   const { groom, bride } = wedding.couple;
   return (
     <div className="reference-invitation">
       <EventsPage />
-      <VenuePage />
       <ClosingPage />
       <LivestreamSection />
       <footer className="ref-footer">

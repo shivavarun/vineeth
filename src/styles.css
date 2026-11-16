@@ -535,7 +535,7 @@ h1, h2, h3, p { margin: 0; }
  .ref-social .ref-button { max-width: 100%; line-height: 1.5; }
 }
 @media (prefers-reduced-motion: reduce) { .blessing-shower { display: none; } }
-/* Page 2: full photo visible, content top-left clear of couple */
+/* Page 2: full photo visible, compact content overlay at very top */
 .ref-wedding-scene { padding-top: 0; }
 .ref-marriage-tableau { height: clamp(900px, 100vw, 1250px); aspect-ratio: auto; margin: 0 auto; overflow: hidden; }
 .ref-marriage-temple {
@@ -549,36 +549,33 @@ h1, h2, h3, p { margin: 0; }
 }
 .ref-ceremony-copy {
   position: absolute;
-  top: 0; left: 0;
-  padding: 36px 32px 40px;
-  max-width: 52%;
-  background: linear-gradient(to right, rgba(242,237,223,0.93) 0%, rgba(242,237,223,0.88) 70%, rgba(242,237,223,0) 100%);
-  text-align: left;
+  top: 0; left: 0; right: 0;
+  padding: 24px 28px 20px;
+  max-width: none;
+  /* very thin frosted bar only behind text rows — leaves photo visible below */
+  background: linear-gradient(to bottom, rgba(242,237,223,0.88) 0%, rgba(242,237,223,0.72) 70%, rgba(242,237,223,0) 100%);
+  text-align: center;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 10px;
+  align-items: center;
+  gap: 6px;
 }
-.ref-ceremony-copy .ref-small-flower { font-size: 24px; margin: 0; }
-.ref-ceremony-copy h2 { font-size: clamp(2.2rem, 4vw, 3.4rem); margin: 0; }
-.ref-ceremony-copy > p { margin: 0; font-size: clamp(0.9rem, 1.6vw, 1.1rem); line-height: 1.4; }
-.ref-ceremony-details { display: flex; flex-direction: column; gap: 6px; font-size: clamp(0.82rem, 1.4vw, 1rem); }
+.ref-ceremony-copy .ref-small-flower { font-size: 1.4rem; margin: 0; line-height: 1; }
+.ref-ceremony-copy h2 { font-size: clamp(2rem, 4.5vw, 3.4rem); margin: 0; }
+.ref-ceremony-copy > p { margin: 0; font-size: clamp(0.88rem, 1.6vw, 1.1rem); line-height: 1.4; }
+.ref-ceremony-details { display: flex; gap: 24px; justify-content: center; font-size: clamp(0.78rem, 1.3vw, 0.95rem); }
 .ref-ceremony-details p { display: flex; flex-direction: column; gap: 2px; }
-.ref-ceremony-details span { font: 0.6rem var(--sans); text-transform: uppercase; letter-spacing: .18em; color: #986b39; }
-.ref-events-extra { margin-top: 4px; }
+.ref-ceremony-details span { font: 0.58rem var(--sans); text-transform: uppercase; letter-spacing: .18em; color: #986b39; }
+.ref-events-extra { margin-top: 2px; gap: 12px; }
 .ref-events-extra p { flex-direction: column; gap: 2px; }
 .ref-events-extra span { margin-bottom: 1px; }
 .ref-marriage-couple { z-index: 1; }
 @media (max-width: 700px) {
   .ref-marriage-tableau { height: 790px; margin-top: 0; }
   .ref-marriage-couple { width: 76%; left: 12%; bottom: 4%; }
-  .ref-ceremony-copy {
-    max-width: 100%;
-    padding: 22px 18px 26px;
-    background: linear-gradient(to bottom, rgba(242,237,223,0.93) 0%, rgba(242,237,223,0.85) 70%, rgba(242,237,223,0) 100%);
-    text-align: center;
-    align-items: center;
-  }
+  .ref-ceremony-copy { padding: 18px 16px 16px; gap: 5px; }
+  .ref-ceremony-copy h2 { font-size: 2rem; }
+  .ref-ceremony-details { gap: 16px; flex-wrap: wrap; }
 }
 
 /* Proportional architectural edges on a continuous ivory canvas. */
@@ -603,27 +600,10 @@ h1, h2, h3, p { margin: 0; }
 .ref-button { color: #fff7e9; background: #367c99; border-color: #c3a05d; }
 .ref-button:hover { background: #28637d; }
 
-/* Page 3: no photo, tight layout */
-.ref-venue-page {
-  position: relative;
-  background: var(--temple-paper);
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: clamp(2.5rem, 6vw, 4rem) 1.5rem;
-  min-height: 0;
-  text-align: center;
-}
-.ref-venue-content {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.4rem;
-}
-.ref-venue-muggu { width: 52px; height: auto; color: #ba914b; margin-bottom: 0.5rem; }
+/* Page 3 removed — ClosingPage uses mandapam-panel with reduced top gap */
+.ref-closing-page.mandapam-panel { padding-block: clamp(2rem, 4vw, 3rem); }
+
+/* Page 3: no photo, tight layout — REMOVED, kept for reference only */
 .ref-footer { background: #f2eddf; color: #99753d; }
 .ref-footer button { color: #604432; }
 @media (max-width: 700px) {
