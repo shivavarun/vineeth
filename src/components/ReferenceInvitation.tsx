@@ -55,6 +55,17 @@ function EventsPage() {
   return (
     <section className="ref-events-page" aria-labelledby="events-heading">
       <TempleFrame />
+      <div className="ref-events-couple-wrap">
+        <img
+          className="ref-events-couple"
+          src={`${A}9.webp`}
+          alt="Vineeth and Harshitha exchanging flower garlands"
+          width="1872"
+          height="3344"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
       <div className="ref-events-copy">
         <Muggu className="ref-events-muggu" />
         <h2 id="events-heading" className="ref-script">Join Us</h2>
