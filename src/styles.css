@@ -477,16 +477,6 @@ h1, h2, h3, p { margin: 0; }
 /* One shared temple entrance: the real invitation is revealed behind the hero. */
 .temple-entrance { position: relative; background: #f2eddf; isolation: isolate; }
 .temple-entrance > .journey { position: absolute; inset: 0; z-index: 3; background: transparent; pointer-events: none; }
-/* Push InvitationPage down by the pin scroll distance (2×100svh) so it only
-   enters the viewport after the GSAP pin releases. The hero .stage (100svh)
-   sits on top via z-index:3; without this offset the content bleeds below
-   the stage on mobile before the pin is consumed. */
-.temple-entrance > .reference-invitation {
-  padding-top: 100svh;
-}
-@media (prefers-reduced-motion: reduce) {
-  .temple-entrance > .reference-invitation { padding-top: 0; }
-}
 .temple-entrance .stage {
  --door-open: 0%;
  -webkit-mask-image: radial-gradient(ellipse at 50% 85%, transparent calc(var(--door-open) - 8%), #000 var(--door-open));
