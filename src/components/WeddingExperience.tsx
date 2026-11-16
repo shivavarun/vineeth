@@ -60,6 +60,7 @@ export function WeddingExperience() {
     <main ref={root}>
       <div className="temple-entrance">
         <TempleJourney />
+        <div className="entrance-cover" aria-hidden="true" />
         <div className="reference-invitation"><InvitationPage /></div>
       </div>
       <ReferenceInvitation />

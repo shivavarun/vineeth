@@ -48,7 +48,9 @@ export function TempleJourney() {
           .to('.hero-layer', { scale: 1.9, duration: 6, ease: 'power2.in' }, 0)
           // Reveal the doorway before enlarging the raster beyond its useful resolution.
           .to('.stage', { '--door-open': '155%', duration: 3.4, ease: 'power2.inOut' }, 2.6)
-          .to('.stage', { autoAlpha: 0, duration: 0.4 }, 5.6);
+          .to('.stage', { autoAlpha: 0, duration: 0.4 }, 5.6)
+          // Fade the cover away in sync so InvitationPage content only appears after the hero is gone
+          .to('.entrance-cover', { autoAlpha: 0, duration: 0.4 }, 5.6);
 
       });
 
