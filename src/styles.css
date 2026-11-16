@@ -640,7 +640,10 @@ h1, h2, h3, p { margin: 0; }
 .ref-button:hover { background: #28637d; }
 
 /* Page 3 removed — ClosingPage uses mandapam-panel with reduced top gap */
-.ref-closing-page.mandapam-panel { padding-block: clamp(2rem, 4vw, 3rem); }
+.ref-closing-page.mandapam-panel {
+  padding-block: clamp(2rem, 4vw, 3rem);
+  min-height: 0;
+}
 
 /* Page 3: no photo, tight layout — REMOVED, kept for reference only */
 .ref-footer { background: #f2eddf; color: #99753d; }
@@ -938,7 +941,7 @@ h1, h2, h3, p { margin: 0; }
 ═══════════════════════════════════════════ */
 .livestream-section {
   background: radial-gradient(ellipse at center, #fff7e7, #f2eddf 75%);
-  padding: clamp(3rem, 6vw, 5rem) 1.5rem clamp(3rem, 6vw, 5rem);
+  padding: clamp(1.5rem, 3vw, 2.5rem) 1.5rem clamp(2rem, 4vw, 3rem);
   text-align: center;
   overflow: hidden;
 }
