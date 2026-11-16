@@ -726,32 +726,9 @@ h1, h2, h3, p { margin: 0; }
   overflow: hidden;
   min-height: 1080px;
 }
-.ref-events-couple-wrap {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-.ref-events-couple {
-  position: absolute;
-  bottom: 0;
-  right: clamp(0px, 8vw, 120px);
-  width: clamp(200px, 38vw, 500px);
-  height: auto;
-  object-fit: contain;
-  object-position: bottom center;
-  -webkit-mask-image: linear-gradient(to left, #000 55%, transparent 92%),
-    linear-gradient(to top, #000 60%, transparent 95%);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(to left, #000 55%, transparent 92%),
-    linear-gradient(to top, #000 60%, transparent 95%);
-  mask-composite: intersect;
-  opacity: 0.88;
-}
-@media (max-width: 700px) {
-  .ref-events-couple { width: clamp(130px, 42vw, 220px); right: 0; opacity: 0.55; }
-}
+.ref-events-extra { margin-top: 10px; }
+.ref-events-extra p { flex-direction: column; gap: 2px; }
+.ref-events-extra span { margin-bottom: 1px; }
 .ref-events-copy {
   position: relative;
   z-index: 1;

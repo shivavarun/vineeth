@@ -49,57 +49,34 @@ export function InvitationPage() {
 }
 
 /* ─────────────────────────────────────────────
-   PAGE 2 — Events schedule
+   PAGE 2 — Events: full-page temple + couple photo
 ───────────────────────────────────────────── */
 function EventsPage() {
   return (
-    <section className="ref-events-page" aria-labelledby="events-heading">
-      <TempleFrame />
-      <div className="ref-events-couple-wrap">
-        <img
-          className="ref-events-couple"
-          src={`${A}9.webp`}
-          alt="Vineeth and Harshitha exchanging flower garlands"
-          width="1872"
-          height="3344"
-          loading="lazy"
-          decoding="async"
-        />
-      </div>
-      <div className="ref-events-copy">
-        <Muggu className="ref-events-muggu" />
-        <h2 id="events-heading" className="ref-script">Join Us</h2>
-        <ol className="ref-events-list">
-          <li>
-            <span className="ref-event-flower">🪷</span>
-            <div>
-              <p className="ref-event-date">13.12.2026 · Sunday · 08:08 AM</p>
-              <p className="ref-event-title">Bridegroom Ceremony</p>
-              <p className="ref-event-venue">Rajahmundry</p>
-            </div>
-          </li>
-          <li>
-            <span className="ref-event-flower">🪷</span>
-            <div>
-              <p className="ref-event-date">15.12.2026 · Tuesday · Evening</p>
-              <p className="ref-event-title">Sangeet</p>
-              <p className="ref-event-venue">Rajahmundry</p>
-            </div>
-          </li>
-          <li>
-            <span className="ref-event-flower">🪷</span>
-            <div>
-              <p className="ref-event-date">16.12.2026 · Wednesday · 07:13 PM</p>
-              <p className="ref-event-title">Wedding Ceremony</p>
-              <p className="ref-event-venue">
-                <a href={wedding.mapsUrl!} target="_blank" rel="noopener noreferrer" className="ref-venue-link">
-                  Aikyam Convention
-                </a>
-                , Rajahmundry
-              </p>
-            </div>
-          </li>
-        </ol>
+    <section className="ref-wedding-scene" aria-labelledby="events-heading">
+      <div className="ref-marriage-tableau">
+        <div className="ref-ceremony-copy reveal-group">
+          <span className="ref-small-flower reveal" aria-hidden="true">✺</span>
+          <h2 id="events-heading" className="ref-script reveal">The Wedding</h2>
+          <p className="reveal">With sacred vows and your blessings,<br />we begin our forever.</p>
+          <div className="ref-ceremony-details reveal">
+            <p><span>Date &amp; time</span>16.12.2026 · Wednesday · 07:13 PM</p>
+            <p>
+              <span>Venue</span>
+              <a href={wedding.mapsUrl!} target="_blank" rel="noopener noreferrer" className="ref-venue-link">
+                Aikyam Convention
+              </a>
+              , Rajahmundry
+            </p>
+          </div>
+          <div className="ref-ceremony-details ref-events-extra reveal">
+            <p><span>Bridegroom Ceremony</span>13.12.2026 · Sunday · 08:08 AM · Rajahmundry</p>
+            <p><span>Sangeet</span>15.12.2026 · Tuesday · Evening · Rajahmundry</p>
+          </div>
+          <a className="ref-button reveal" href={wedding.mapsUrl!} target="_blank" rel="noreferrer">View location ↗</a>
+        </div>
+        <img className="ref-marriage-temple" src={`${A}8.webp`} alt="A decorated South Indian wedding temple" width="1872" height="3344" loading="lazy" />
+        <img className="ref-marriage-couple" src={`${A}9.webp`} alt="Vineeth and Harshitha exchanging flower garlands in the temple" width="1872" height="3344" loading="lazy" />
       </div>
     </section>
   );
