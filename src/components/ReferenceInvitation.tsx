@@ -60,7 +60,7 @@ function EventsPage() {
           <h2 id="events-heading" className="ref-script reveal">The Wedding</h2>
           <p className="reveal">With sacred vows and your blessings,<br />we begin our forever.</p>
           <div className="ref-ceremony-details reveal">
-            <p><span>Date &amp; time</span>16.12.2026 · Wednesday · 07:13 PM</p>
+            <p><span>Wedding</span>16.12.2026 · Wednesday · 07:13 PM</p>
             <p>
               <span>Venue</span>
               <a href={wedding.mapsUrl!} target="_blank" rel="noopener noreferrer" className="ref-venue-link">
@@ -73,7 +73,6 @@ function EventsPage() {
             <p><span>Bridegroom Ceremony</span>13.12.2026 · Sunday · 08:08 AM · Rajahmundry</p>
             <p><span>Sangeet</span>15.12.2026 · Tuesday · Evening · Rajahmundry</p>
           </div>
-          <a className="ref-button reveal" href={wedding.mapsUrl!} target="_blank" rel="noreferrer">View location ↗</a>
         </div>
         <img className="ref-marriage-temple" src={`${A}8.webp`} alt="A decorated South Indian wedding temple" width="1872" height="3344" loading="lazy" />
         <img className="ref-marriage-couple" src={`${A}9.webp`} alt="Vineeth and Harshitha exchanging flower garlands in the temple" width="1872" height="3344" loading="lazy" />
@@ -83,16 +82,14 @@ function EventsPage() {
 }
 
 /* ─────────────────────────────────────────────
-   PAGE 3 — Venue / map (no date/time)
+   PAGE 3 — Venue / map (no photo)
 ───────────────────────────────────────────── */
 function VenuePage() {
   return (
-    <section className="mandapam-panel" aria-label="Venue details">
-      <svg className="mandapam-art mandapam-doorway" viewBox="0 1400 1872 1060" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <image href={`${A}8.webp`} width="1872" height="3344" />
-      </svg>
-      <div className="mandapam-content mandapam-details">
-        <Muggu className="mandapam-muggu" />
+    <section className="ref-venue-page" aria-label="Venue details">
+      <TempleFrame />
+      <div className="ref-venue-content">
+        <Muggu className="ref-venue-muggu" />
         <p className="ref-overline">Venue</p>
         <h3 className="ref-venue-heading">
           <a href={wedding.mapsUrl!} target="_blank" rel="noopener noreferrer" className="ref-venue-link ref-venue-link--lg">

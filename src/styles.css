@@ -535,6 +535,7 @@ h1, h2, h3, p { margin: 0; }
  .ref-social .ref-button { max-width: 100%; line-height: 1.5; }
 }
 @media (prefers-reduced-motion: reduce) { .blessing-shower { display: none; } }
+/* Page 2: full photo visible, content top-left clear of couple */
 .ref-wedding-scene { padding-top: 0; }
 .ref-marriage-tableau { height: clamp(900px, 100vw, 1250px); aspect-ratio: auto; margin: 0 auto; overflow: hidden; }
 .ref-marriage-temple {
@@ -546,15 +547,38 @@ h1, h2, h3, p { margin: 0; }
   -webkit-mask-image: linear-gradient(#000 92%, transparent);
   mask-image: linear-gradient(#000 92%, transparent);
 }
-.ref-ceremony-copy { position: absolute; top: 0; left: 0; right: 0; padding: 45px 24px 55px; max-width: none; background: linear-gradient(#f8efd9 35%, #f8efd9ef 65%, #f8efd900); }
-.ref-ceremony-copy .ref-small-flower { font-size: 30px; margin-bottom: 8px; }
-.ref-ceremony-copy h2 { font-size: clamp(3rem, 5vw, 4.5rem); }
+.ref-ceremony-copy {
+  position: absolute;
+  top: 0; left: 0;
+  padding: 36px 32px 40px;
+  max-width: 52%;
+  background: linear-gradient(to right, rgba(242,237,223,0.93) 0%, rgba(242,237,223,0.88) 70%, rgba(242,237,223,0) 100%);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+.ref-ceremony-copy .ref-small-flower { font-size: 24px; margin: 0; }
+.ref-ceremony-copy h2 { font-size: clamp(2.2rem, 4vw, 3.4rem); margin: 0; }
+.ref-ceremony-copy > p { margin: 0; font-size: clamp(0.9rem, 1.6vw, 1.1rem); line-height: 1.4; }
+.ref-ceremony-details { display: flex; flex-direction: column; gap: 6px; font-size: clamp(0.82rem, 1.4vw, 1rem); }
+.ref-ceremony-details p { display: flex; flex-direction: column; gap: 2px; }
+.ref-ceremony-details span { font: 0.6rem var(--sans); text-transform: uppercase; letter-spacing: .18em; color: #986b39; }
+.ref-events-extra { margin-top: 4px; }
+.ref-events-extra p { flex-direction: column; gap: 2px; }
+.ref-events-extra span { margin-bottom: 1px; }
 .ref-marriage-couple { z-index: 1; }
 @media (max-width: 700px) {
- .ref-marriage-tableau { height: 790px; margin-top: 0; }
- .ref-marriage-couple { width: 76%; left: 12%; bottom: 4%; }
- .ref-ceremony-copy { padding: 30px 18px 50px; }
- .ref-ceremony-copy > p { margin: 12px 0; font-size: 1.05rem; }
+  .ref-marriage-tableau { height: 790px; margin-top: 0; }
+  .ref-marriage-couple { width: 76%; left: 12%; bottom: 4%; }
+  .ref-ceremony-copy {
+    max-width: 100%;
+    padding: 22px 18px 26px;
+    background: linear-gradient(to bottom, rgba(242,237,223,0.93) 0%, rgba(242,237,223,0.85) 70%, rgba(242,237,223,0) 100%);
+    text-align: center;
+    align-items: center;
+  }
 }
 
 /* Proportional architectural edges on a continuous ivory canvas. */
@@ -571,13 +595,35 @@ h1, h2, h3, p { margin: 0; }
 .ref-invite-copy { z-index: 1; width: 58%; padding-top: clamp(180px, 22vw, 300px); padding-bottom: clamp(180px, 22vw, 300px); }
 .ref-wedding-scene, .ref-rsvp, .ref-social { position: relative; background: var(--temple-paper); color: var(--temple-ink); }
 .ref-marriage-tableau { z-index: 1; }
-.ref-ceremony-copy { background: linear-gradient(#f2eddf 35%, #f2eddfef 65%, #f2eddf00); }
+/* ceremony copy colour overrides only — layout handled above */
 .ref-ceremony-copy h2, .ref-social h2 { color: var(--ref-blue); }
 .ref-social-copy { position: relative; z-index: 1; max-width: 650px; }
 .ref-social { min-height: 880px; aspect-ratio: auto; padding: clamp(200px, 22vw, 300px) 24% clamp(190px, 22vw, 300px); }
 .ref-social-copy .ref-hashtag { color: #99753d; }
 .ref-button { color: #fff7e9; background: #367c99; border-color: #c3a05d; }
 .ref-button:hover { background: #28637d; }
+
+/* Page 3: no photo, tight layout */
+.ref-venue-page {
+  position: relative;
+  background: var(--temple-paper);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(2.5rem, 6vw, 4rem) 1.5rem;
+  min-height: 0;
+  text-align: center;
+}
+.ref-venue-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+}
+.ref-venue-muggu { width: 52px; height: auto; color: #ba914b; margin-bottom: 0.5rem; }
 .ref-footer { background: #f2eddf; color: #99753d; }
 .ref-footer button { color: #604432; }
 @media (max-width: 700px) {
