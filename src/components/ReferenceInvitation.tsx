@@ -27,7 +27,7 @@ export function InvitationPage() {
         <img className="ref-ganesha" src={`${A}4.webp`} alt="Lord Ganesha" width="2500" height="2500" loading="lazy" />
         <p className="ref-mantra">॥ శ్రీ గణేశాయ నమః ॥</p>
         <p className="ref-overline">With the grace of God &amp; Best Wishes of all</p>
-        <p className="ref-parents-note">our youngest son</p>
+        <p className="ref-parents-note">our Younger son</p>
         <h2 id="invite-heading" className="ref-groom-name">{groom}</h2>
         <p className="ref-weds-word">weds</p>
         <p className="ref-bride-name">{bride}</p>

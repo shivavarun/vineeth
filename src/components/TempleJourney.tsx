@@ -82,7 +82,6 @@ export function TempleJourney() {
 
           <div className="hero-title">
             <img className="hero-vinayaka" src="/assets/reference/4.webp" alt="Lord Vinayaka" width="2500" height="2500" />
-            <p className="hero-pre">The wedding of</p>
             <h1 className="hero-names">
               <span className="name name-vineeth">{groom}</span>
               <span className="hero-weds">weds</span>
