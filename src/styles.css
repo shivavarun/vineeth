@@ -729,7 +729,7 @@ h1, h2, h3, p { margin: 0; }
   font-weight: 600;
   font-size: clamp(3.2rem, 9vw, 7rem);
   line-height: 1;
-  color: #c0392b;
+  color: #337eaa;
 }
 .ref-date-block {
   display: flex;
