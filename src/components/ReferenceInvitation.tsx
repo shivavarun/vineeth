@@ -245,8 +245,7 @@ export function ReferenceInvitation() {
       <ClosingPage />
       <LivestreamSection />
       <footer className="ref-footer">
-        <p>{groom} <em>&amp;</em> {bride}</p>
-        <span>With love, always</span>
+        <span>Please save the dates for showering your blessings 🙏</span>
         <button
           type="button"
           onClick={() =>
