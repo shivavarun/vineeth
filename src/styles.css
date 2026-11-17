@@ -712,7 +712,7 @@ h1, h2, h3, p { margin: 0; }
 .ref-groom-name {
   font-family: var(--serif);
   font-weight: 600;
-  font-size: clamp(3.2rem, 9vw, 7rem);
+  font-size: clamp(3.2rem, 9vw, 7rem) !important;
   line-height: 1;
   color: #c0392b;
   margin: 0;
