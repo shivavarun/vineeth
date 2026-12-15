@@ -211,21 +211,53 @@ function CountdownTimer() {
 /* ─────────────────────────────────────────────
    LIVESTREAM + COUNTDOWN section
 ───────────────────────────────────────────── */
+const YT_ID = '51iBwIM6SyU';
+
 function LivestreamSection() {
+  const isLive = Date.now() >= WEDDING_UTC;
   return (
     <section className="livestream-section" aria-labelledby="livestream-heading">
       <div className="livestream-inner">
         <Muggu className="livestream-muggu" />
+        {isLive && (
+          <div className="livestream-live-badge" role="status">
+            <span className="livestream-live-dot" aria-hidden="true" />
+            We Are Live — The Wedding Has Begun 🪷
+          </div>
+        )}
         <h2 id="livestream-heading" className="ref-script livestream-heading">
           Live Streaming
         </h2>
         <div className="livestream-frame-wrap">
           <div className="livestream-frame">
-            <div className="livestream-soon">
-              <p>🪷</p>
-              <p className="livestream-soon-text">Live streaming will start soon</p>
-              <p className="livestream-soon-sub">The ceremony will be broadcast here on the wedding day</p>
-            </div>
+            {isLive ? (
+              <iframe
+                className="livestream-iframe"
+                src={`https://www.youtube.com/embed/${YT_ID}?autoplay=1&mute=1`}
+                title="Vineeth & Harshitha Wedding Live Stream"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+              />
+            ) : (
+              <a
+                className="livestream-yt-preview"
+                href={`https://www.youtube.com/live/${YT_ID}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Watch the live stream on YouTube"
+              >
+                <img
+                  src={`https://img.youtube.com/vi/${YT_ID}/hqdefault.jpg`}
+                  alt="Wedding live stream preview"
+                  className="livestream-yt-thumb"
+                />
+                <span className="livestream-play-btn" aria-hidden="true">▶</span>
+                <div className="livestream-soon">
+                  <p className="livestream-soon-text">Live streaming will start soon</p>
+                  <p className="livestream-soon-sub">The ceremony will be broadcast here on 16 · 12 · 2026</p>
+                </div>
+              </a>
+            )}
           </div>
         </div>
         <CountdownTimer />
@@ -241,9 +273,9 @@ export function ReferenceInvitation() {
   const { groom, bride } = wedding.couple;
   return (
     <div className="reference-invitation">
+      <LivestreamSection />
       <EventsPage />
       <ClosingPage />
-      <LivestreamSection />
       <footer className="ref-footer">
         <span>Please save the dates for showering your blessings 🙏</span>
         <button
