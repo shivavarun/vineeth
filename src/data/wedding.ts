@@ -24,7 +24,7 @@ export const wedding: WeddingData = {
     name: 'Aikyam Convention',
     address: 'Rajahmundry',
   },
-  mapsUrl: 'https://maps.app.goo.gl/NM5hnW8RU4djMwXr6',
+  mapsUrl: 'https://maps.app.goo.gl/hci1t8tCcMgM18rM7',
   events: [
     { title: 'Bridegroom Ceremony', icon: 'sangeet', date: '13.12.2026 — Sunday', time: '08:08 AM' },
     { title: 'Sangeet', icon: 'sangeet', date: '15.12.2026 — Tuesday evening', time: '' },
